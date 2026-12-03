@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etam Avitat Moodboard</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --frame: #e6e6e6;
+    --ink: #161616;
+    --muted: #858585;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #fff;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body.lock { overflow: hidden; }
+
+  .canvas {
+    width: min(1400px, 100% - 48px);
+    margin: 0 auto;
+    padding: 56px 0 80px;
+    display: grid;
+    gap: 44px;
+  }
+
+  /* ---------- Frames ---------- */
+  .frame {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--frame);
+    overflow: hidden;
+  }
+  .js .frame {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s var(--ease), transform .8s var(--ease);
+  }
+  .js .frame.in { opacity: 1; transform: none; }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4.64cqw 4.17cqw 4.11cqw;
+  }
+
+  .meta {
+    position: absolute;
+    top: 3.125cqw;
+    left: 4.17cqw;
+    right: 4.17cqw;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: 1.25cqw;
+    line-height: 1.2;
+    font-weight: 400;
+    z-index: 2;
+  }
+  .meta span:last-child { justify-self: end; }
+
+  /* ---------- Cover and closing ---------- */
+  .cover-body {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .kicker {
+    font-size: 5.2cqw;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--muted);
+    margin-bottom: 1cqw;
+  }
+  .cover h1, .closing h1 {
+    font-size: 14.2cqw;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: .86;
+  }
+  .date { font-size: 1.35cqw; font-weight: 500; }
+  .credit {
+    position: absolute;
+    right: 4.2cqw;
+    bottom: 10cqw;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 1.15cqw;
+    color: #444;
+  }
+
+  /* ---------- Introduction ---------- */
+  .intro-body { margin-top: auto; }
+  .intro-body h2 {
+    font-size: 12cqw;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1;
+    margin-bottom: 4cqw;
+  }
+  .intro-body h4 { font-size: 1.5cqw; font-weight: 700; margin-top: 1.8cqw; }
+  .intro-body p {
+    font-size: 1.5cqw;
+    line-height: 1.4;
+    text-align: justify;
+    max-width: 92cqw;
+  }
+
+  /* ---------- Content board ---------- */
+  .board {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 422fr 868fr 422fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas: "a b d" "p x e";
+    gap: 1.25cqw;
+  }
+  .t-a { grid-area: a; }
+  .t-b { grid-area: b; }
+  .t-d { grid-area: d; }
+  .t-e { grid-area: e; }
+
+  .stack {
+    grid-area: e;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.25cqw;
+    min-height: 0;
+  }
+
+  /* Wide picture beside a pair of stacked pictures */
+  .split {
+    grid-area: b;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+  .split > .tile { flex: 592 1 0; width: auto; height: auto; }
+  .pair {
+    flex: 276 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .pair .tile { height: auto; }
+  .pair .tile:first-child { flex: 237 1 0; }
+  .pair .tile:last-child  { flex: 206 1 0; }
+
+  /* ---------- Image tiles ---------- */
+  .tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #cfd3d8;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .7s var(--ease);
+  }
+  .tile:hover img { transform: scale(1.05); }
+  .tile:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 2px; }
+
+  .js .tile {
+    opacity: 0;
+    transform: scale(.95);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .js .frame.in .tile {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 80ms + 250ms);
+  }
+
+  .tile.missing {
+    background: repeating-linear-gradient(45deg, #dadde2 0 9px, #d0d4da 9px 18px);
+  }
+  .tile .ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: max(11px, 1.1cqw);
+    font-weight: 600;
+    color: #6b7380;
+  }
+
+  .tile .more {
+    position: absolute;
+    right: max(6px, .9cqw);
+    top: 50%;
+    width: max(22px, 3cqw);
+    height: max(22px, 3cqw);
+    margin-top: calc(max(22px, 3cqw) / -2);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #111;
+    font-size: max(15px, 2cqw);
+    font-weight: 500;
+    line-height: 1;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    transition: transform .3s var(--ease);
+  }
+  .tile:hover .more { transform: scale(1.12) rotate(90deg); }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: #fff;
+    border-radius: 0;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .palette {
+    grid-area: p;
+    padding: 1.875cqw 1.5625cqw;
+    display: flex;
+    flex-direction: column;
+    gap: .9375cqw;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .9375cqw;
+  }
+  .sw {
+    height: 11.25cqw;
+    border-radius: .8cqw;
+    padding: .5cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #fff;
+    font-size: max(8px, .45cqw);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .sw.light { color: #222; border: 1px solid #d9dde2; }
+  .bar {
+    height: 3.125cqw;
+    border-radius: .65cqw;
+    padding: .5cqw .6cqw;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: #fff;
+    font-size: max(8px, .45cqw);
+    font-weight: 500;
+  }
+  .bar .dk { color: #222; }
+
+  .text {
+    grid-area: x;
+    padding: 2.65cqw 3.385cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .text h3 {
+    font-size: 3.4375cqw;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .text .sub {
+    font-size: 1.25cqw;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+    margin: .18cqw 0 .78cqw;
+    color: #111;
+  }
+  .text p {
+    font-size: .78125cqw;
+    line-height: 1.2;
+    text-align: justify;
+    color: #111;
+  }
+  .text .sub + p { margin-top: 0; }
+  .text p + p { margin-top: .9375cqw; }
+
+  /* ---------- Lightbox ---------- */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .35s var(--ease), visibility 0s .35s;
+  }
+  .lb.open {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .35s var(--ease);
+  }
+  .lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 20, 24, .38);
+    -webkit-backdrop-filter: blur(16px) saturate(1.1);
+    backdrop-filter: blur(16px) saturate(1.1);
+  }
+  .lb-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transform: scale(.94) translateY(14px);
+    transition: transform .45s var(--ease);
+  }
+  .lb.open .lb-panel { transform: none; }
+
+  /* The picture always fits the window, so the buttons stay visible */
+  .lb-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(82vw, 1200px);
+    max-height: calc(100vh - 200px);
+    max-height: calc(100dvh - 200px);
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+  }
+  .is-loading .lb-img { visibility: hidden; }
+  .lb-missing {
+    display: none;
+    place-items: center;
+    width: min(80vw, 520px);
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    background: repeating-linear-gradient(45deg, #e3e6ea 0 10px, #d9dde2 10px 20px);
+    color: #5b6370;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 20px;
+  }
+  .broken .lb-img { display: none; }
+  .broken .lb-missing { display: grid; }
+
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .lb-bar button, .lb-bar a {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .lb-bar button:hover, .lb-bar a:hover { background: #ececec; }
+  .lb-count { padding: 0 12px; color: #666; font-variant-numeric: tabular-nums; }
+  .lb-sep { width: 1px; height: 20px; background: #d6d6d6; }
+
+  .lb-nav {
+    position: absolute;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #111;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+    transition: transform .25s var(--ease);
+  }
+  .lb-nav:hover { transform: scale(1.1); }
+  .lb-prev { left: -64px; }
+  .lb-next { right: -64px; }
+  .single .lb-nav, .single .lb-count, .single .lb-sep.first { display: none; }
+
+  .lb-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  }
+
+  /* ---------- Text and colour popup (small screens) ---------- */
+  .lb-card { display: none; position: relative; }
+  .lb.card-mode .lb-card { display: block; animation: popIn .45s var(--ease); }
+  .lb.card-mode .lb-panel { display: none; }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.94) translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .pop {
+    width: min(92vw, 560px);
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
+    padding: 24px;
+    background: #fff;
+    color: #111;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+  }
+  .pop.is-palette { width: min(92vw, 420px); }
+  .pop .card { background: none; overflow: visible; cursor: auto; }
+
+  .pop .text { padding: 0; display: block; }
+  .pop .text h3 { font-size: 28px; }
+  .pop .text .sub { font-size: 15px; margin: 6px 0 14px; }
+  .pop .text p { font-size: 15px; line-height: 1.55; }
+  .pop .text p + p { margin-top: 12px; }
+
+  .pop .palette { padding: 0; gap: 12px; }
+  .pop .swatches { gap: 12px; }
+  .pop .sw { height: 150px; border-radius: 12px; padding: 12px; font-size: 13px; }
+  .pop .sw span:first-child { font-weight: 600; }
+  .pop .bar { height: 56px; border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+
+  .pop .intro-body { margin-top: 0; cursor: auto; }
+  .pop .intro-body h2 { font-size: 34px; margin-bottom: 14px; }
+  .pop .intro-body h4 { font-size: 15px; margin-top: 16px; }
+  .pop .intro-body p { font-size: 15px; line-height: 1.55; max-width: none; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 20px);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #161616;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s var(--ease);
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Small screens: same layout as desktop, scaled down ---------- */
+  @media (max-width: 1000px) {
+    .canvas { width: calc(100% - 16px); padding: 16px 0 32px; gap: 12px; }
+    .sw, .bar { font-size: .45cqw; }
+    .card, .intro-body { cursor: pointer; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-img { max-width: 94vw; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .frame, .js .tile, .tile img, .lb, .lb-panel { transition: none; }
+    .js .frame, .js .tile { opacity: 1; transform: none; }
+    .lb.card-mode .lb-card { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="canvas">
+
+  <!-- Cover -->
+  <section class="frame cover">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="cover-body">
+        <div>
+          <p class="kicker">Etam Avitat</p>
+          <h1>Moodboard</h1>
+        </div>
+        <p class="date">December 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="frame intro">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="intro-body">
+        <h2>Introduction</h2>
+        <h4>Purpose</h4>
+        <p>This mood board explores visual atmosphere, lighting, and tone across four pillars (Atmospheric Calm, Operations Control, Executive, and Trust) ahead of designing flyers, presentations, letterheads, and stationery. It sets a shared creative direction so every upcoming deliverable feels intentional and cohesive rather than pieced together.</p>
+        <h4>Disclaimer</h4>
+        <p>This document is an exploratory mood board, not a brand guideline. The imagery, colour swatches, and sample layouts shown here serve as visual references to align on mood and direction; not final locked rules, logo clear-space standards, or production-ready templates. Finalised brand specifications and approved assets will follow in the brand guideline and design system once this direction is signed off.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atmospheric Calm -->
+  <section class="frame pillar">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="board std">
+        <button class="tile t-a" data-imgs="c1" data-alt="Private jet engine against a blue sky"></button>
+        <div class="split">
+          <button class="tile" data-imgs="c2" data-alt="Luxury. Affordable. website concept"></button>
+          <div class="pair">
+            <button class="tile" data-imgs="c3" data-alt="Stacked business cards mockup"></button>
+          </div>
+        </div>
+        <button class="tile t-d" data-imgs="c4" data-alt="Navy letterhead mockup"></button>
+        <button class="tile t-e" data-imgs="c5" data-alt="Cockpit view above the clouds at sunset"></button>
+
+        <div class="card palette">
+          <div class="swatches">
+            <div class="sw" style="background:#0F1D32"><span>Cockpit Navy</span><span>#0F1D32</span></div>
+            <div class="sw" style="background:#E87A24"><span>Avionics Amber</span><span>#E87A24</span></div>
+            <div class="sw" style="background:#8A99AD"><span>Instrument Slate</span><span>#8A99AD</span></div>
+          </div>
+          <div class="bar" style="background:linear-gradient(90deg,#09111E,#1D3557)"><span>#09111E</span><span>#1D3557</span></div>
+          <div class="bar" style="background:linear-gradient(90deg,#C85A17,#F4A259)"><span>#C85A17</span><span class="dk">#F4A259</span></div>
+        </div>
+
+        <div class="card text">
+          <h3>Operations Control</h3>
+          <p class="sub">The Cockpit: Midnight Blue, Glowing Orange, Crisp Grid</p>
+          <p>Operations Control highlights the technical discipline, precision, and round-the-clock readiness behind every flight Etam Avitat supports. It is inspired by illuminated flight decks, structured avionics, and meticulous hangar maintenance.</p>
+          <p>This direction pairs deep midnight tones with warm amber cues to project calm command over complex logistics. It speaks directly to detail-focused operators who value strict standards while resonating with aspiring pilots who look up to disciplined aviation environments.</p>
+          <p>Use dark, structured layouts and warm signal accents intentionally to showcase engineering capability without cluttering the frame or overwhelming key technical takeaways. Keep every grid sharp, purposeful, and easy to scan.</p>
+        </div>
+
+        <div class="card text">
+          <h3>Atmospheric Calm</h3>
+          <p class="sub">The Airy Sky: Daylight Blue, Crisp White, Subtle Red Cues</p>
+          <p>Atmospheric Calm defines how Etam Avitat communicates clarity, safety, and effortless reliability in every form. It is inspired by open daylight skies and unobstructed horizons, and the direction relies on generous white space, crisp blue tones, and uncluttered layouts that give aircraft owners immediate peace of mind.</p>
+          <p>Rather than crowding flyers, letterheads, or presentations with heavy graphics, every element is intentionally stripped back so key operational messages breathe. Subtle red accents are reserved strictly for high-priority alerts, deadlines, or essential calls to action; ensuring critical information commands instant attention without creating visual noise. It is important to keep every layout simple, structured, and calm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operations Control -->
+  <section class="frame pillar">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="board wide">
+        <button class="tile t-a" data-imgs="o1" data-alt="Private jet inside a dark hangar"></button>
+        <button class="tile t-b" data-imgs="o2" data-alt="Illuminated cockpit flight deck"></button>
+        <button class="tile t-d" data-imgs="o3" data-alt="Precision at every process website concept"></button>
+        <button class="tile t-e" data-imgs="o4" data-alt="Engineer carrying out aircraft maintenance"></button>
+
+        <div class="card palette">
+          <div class="swatches">
+            <div class="sw" style="background:#11203F"><span>Midnight Blue</span><span>#11203F</span></div>
+            <div class="sw" style="background:#E97B2D"><span>Glowing Orange</span><span>#E97B2D</span></div>
+            <div class="sw" style="background:#8D9CB5"><span>Steel Grey</span><span>#8D9CB5</span></div>
+          </div>
+          <div class="bar" style="background:linear-gradient(90deg,#11203F,#24396A)"><span>#11203F</span><span class="dk">#24396A</span></div>
+          <div class="bar" style="background:linear-gradient(90deg,#E97B2D,#F6B986)"><span>#E97B2D</span><span class="dk">#F6B986</span></div>
+        </div>
+
+        <div class="card text">
+          <h3>Operations Control</h3>
+          <p class="sub">The Cockpit: Midnight Blue, Glowing Orange, Crisp Grid</p>
+          <p>Operations Control highlights the technical discipline, precision, and round-the-clock readiness behind every flight Etam Avitat supports. It is inspired by illuminated flight decks, structured avionics, and meticulous hangar maintenance.</p>
+          <p>This direction pairs deep midnight tones with warm amber cues to project calm command over complex logistics. It speaks directly to detail-focused operators who value strict control of schedules, deadlines, and essential calls to action.</p>
+          <p>Use dark, structured layouts and warm signal accents intentionally to showcase engineering capability without cluttering the frame. Keep every grid sharp, purposeful, and easy to scan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive -->
+  <section class="frame pillar">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="board wide">
+        <button class="tile t-a" data-imgs="e1" data-alt="Letterhead and stationery mockups on an olive background"></button>
+        <button class="tile t-b" data-imgs="e2" data-alt="Company presentation slide collage"></button>
+        <button class="tile t-d" data-imgs="e3" data-alt="We are hiring flyer"></button>
+		<button class="tile t-e" data-imgs="e4" data-alt="Blue travel logo tile"></button>
+
+        <div class="card palette">
+          <div class="swatches">
+            <div class="sw" style="background:#13294B"><span>Sovereign Navy</span><span>#13294B</span></div>
+            <div class="sw" style="background:#D96B27"><span>Executive Amber</span><span>#D96B27</span></div>
+            <div class="sw light" style="background:#F8F9FB"><span>Vellum White</span><span>#F8F9FB</span></div>
+          </div>
+          <div class="bar" style="background:linear-gradient(90deg,#13294B,#2B548E)"><span>#13294B</span><span>#2B548E</span></div>
+          <div class="bar" style="background:linear-gradient(90deg,#D96B27,#F2A663)"><span>#D96B27</span><span class="dk">#F2A663</span></div>
+        </div>
+
+        <div class="card text">
+          <h3>Executive</h3>
+          <p class="sub">Corporate Authority: High Contrast, Structured Layouts</p>
+          <p>Executive defines how the company’s administrative documents, proposals, presentations, and flyers represent the company’s stature in every client interaction. Because paperwork and marketing materials are often the first tangible proof of competence an aircraft owner sees, every layout must project clarity, authority, and high standards.</p>
+          <p>This direction pairs structured typographic hierarchy with disciplined white space, balanced navy anchors, and restrained orange accents so dense information remains effortless to scan. When designing a formal letterhead, a capability deck, or a seasonal flyer, avoid visual clutter and let clean alignment, consistent margins, and purposeful framing carry the brand’s corporate credibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="frame pillar">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <div class="board wide">
+        <button class="tile t-a" data-imgs="t1" data-alt="Private jet cabin interior"></button>
+        <button class="tile t-b" data-imgs="t2" data-alt="Passenger seated by an aircraft window"></button>
+        <button class="tile t-d" data-imgs="t3" data-alt="Ground crew member at sunset beside an aircraft"></button>
+        <button class="tile t-e" data-imgs="t4" data-alt="Team gathered inside an aircraft cabin"></button>
+
+        <div class="card palette">
+          <div class="swatches">
+            <div class="sw" style="background:#1F4E78"><span>Horizon Navy</span><span>#1F4E78</span></div>
+            <div class="sw" style="background:#E08A3C"><span>Golden Amber</span><span>#E08A3C</span></div>
+            <div class="sw light" style="background:#FAF8F5"><span>Cabin Cream</span><span>#FAF8F5</span></div>
+          </div>
+          <div class="bar" style="background:linear-gradient(90deg,#1F4E78,#DCEAF7)"><span>#1F4E78</span><span class="dk">#DCEAF7</span></div>
+          <div class="bar" style="background:linear-gradient(90deg,#E08A3C,#F7C58B)"><span>#E08A3C</span><span class="dk">#F7C58B</span></div>
+        </div>
+
+        <div class="card text">
+          <h3>Trust</h3>
+          <p class="sub">Human &amp; Facility Reliability: Authentic Imagery, Clear Hierarchy</p>
+          <p>Trust reflects the dedicated people and dependable systems behind Etam Avitat working together to make every client feel safe, valued, and welcome. From ground marshallers and maintenance engineers to flight coordinators and cabin teams, every touchpoint is built around attentive care and clear communication.</p>
+          <p>This direction pairs warm, reassuring tones with calm blue anchors and authentic human imagery so aircraft owners feel genuinely supported from first inquiry to safe arrival.</p>
+          <p>Keep the layouts open, approachable, and unhurried, letting real people, clear information, and consistent follow-through build lasting confidence rather than loud promotional noise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="frame closing">
+    <div class="page">
+      <header class="meta"><span>Etam Avitat</span><span>Moodboard</span><span>V1.0</span></header>
+      <p class="credit">Prepared by Chidubem Ojukwu (cotworks@gmail.com)</p>
+      <div class="cover-body">
+        <div>
+          <p class="kicker">Etam Avitat</p>
+          <h1>Moodboard</h1>
+        </div>
+        <p class="date">December 2026</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Viewer">
+  <div class="lb-backdrop" id="lbBackdrop"></div>
+  <button class="lb-close" id="lbClose" aria-label="Close">&#10005;</button>
+
+  <div class="lb-panel" id="lbPanel">
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous picture">&#8249;</button>
+      <img class="lb-img" id="lbImg" alt="">
+      <div class="lb-missing" id="lbMissing"></div>
+      <button class="lb-nav lb-next" id="lbNext" aria-label="Next picture">&#8250;</button>
+    </div>
+    <div class="lb-bar">
+      <span class="lb-count" id="lbCount"></span>
+      <span class="lb-sep first"></span>
+      <button id="lbCopy">Copy</button>
+      <a id="lbDownload" download>Download</a>
+    </div>
+  </div>
+
+  <div class="lb-card" id="lbCard">
+    <div class="pop" id="lbPop"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // Folder that holds the pictures, and the extensions tried when a name has none.
+  const IMG_DIR = 'img/';
+  const EXTENSIONS = ['jpg', 'png', 'webp', 'jpeg'];
+
+  const lb = document.getElementById('lb');
+  const panel = document.getElementById('lbPanel');
+  const stage = document.getElementById('lbStage');
+  const imgEl = document.getElementById('lbImg');
+  const missingEl = document.getElementById('lbMissing');
+  const countEl = document.getElementById('lbCount');
+  const downloadEl = document.getElementById('lbDownload');
+  const toastEl = document.getElementById('toast');
+  const popBox = document.getElementById('lbPop');
+  const smallScreen = window.matchMedia('(max-width: 1000px)');
+
+  const urlCache = new Map();
+  let files = [];
+  let index = 0;
+  let busy = false;
+  let opener = null;
+
+  /* ---------- Finding the right file ---------- */
+  function resolveImage(name) {
+    if (/\.\w+$/.test(name)) return Promise.resolve(IMG_DIR + name);
+    if (urlCache.has(name)) return urlCache.get(name);
+
+    const attempt = (i) => new Promise((resolve) => {
+      if (i >= EXTENSIONS.length) return resolve(null);
+      const probe = new Image();
+      const url = IMG_DIR + name + '.' + EXTENSIONS[i];
+      probe.onload = () => resolve(url);
+      probe.onerror = () => resolve(attempt(i + 1));
+      probe.src = url;
+    });
+
+    const promise = attempt(0);
+    urlCache.set(name, promise);
+    return promise;
+  }
+
+  /* ---------- Tiles ---------- */
+  document.querySelectorAll('.frame').forEach((frame) => {
+    frame.querySelectorAll('.tile').forEach((tile, i) => {
+      const names = tile.dataset.imgs.split(',').map((s) => s.trim()).filter(Boolean);
+      tile.style.setProperty('--i', i);
+      tile.setAttribute('aria-label', 'View picture: ' + (tile.dataset.alt || names[0]));
+
+      const img = document.createElement('img');
+      img.alt = tile.dataset.alt || '';
+      img.decoding = 'async';
+      tile.append(img);
+
+      resolveImage(names[0]).then((url) => {
+        if (url) {
+          img.src = url;
+        } else {
+          tile.classList.add('missing');
+          img.remove();
+          const label = document.createElement('span');
+          label.className = 'ph';
+          label.textContent = IMG_DIR + names[0];
+          tile.append(label);
+        }
+      });
+
+      if (names.length > 1) {
+        const more = document.createElement('span');
+        more.className = 'more';
+        more.textContent = '+';
+        more.title = (names.length - 1) + ' more';
+        tile.append(more);
+      }
+
+      tile.addEventListener('click', () => openBox(tile, names));
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.frame').forEach((frame) => observer.observe(frame));
+
+  /* ---------- Lightbox: pictures ---------- */
+  function load(name) {
+    return resolveImage(name).then((url) => new Promise((resolve) => {
+      stage.classList.add('is-loading');
+      stage.classList.remove('broken');
+      if (!url) {
+        stage.classList.add('broken');
+        stage.classList.remove('is-loading');
+        missingEl.textContent = IMG_DIR + name + ' was not found';
+        downloadEl.removeAttribute('href');
+        return resolve();
+      }
+      imgEl.onload = () => {
+        stage.classList.remove('is-loading');
+        resolve();
+      };
+      imgEl.onerror = imgEl.onload;
+      imgEl.src = url;
+      imgEl.alt = opener ? opener.dataset.alt || '' : '';
+      downloadEl.href = url;
+      downloadEl.download = url.split('/').pop();
+    }));
+  }
+
+  function updateCount() {
+    countEl.textContent = (index + 1) + ' / ' + files.length;
+    lb.classList.toggle('single', files.length < 2);
+  }
+
+  async function go(next, dir) {
+    if (busy) return;
+    busy = true;
+    const shift = 48;
+
+    if (dir) {
+      await imgEl.animate(
+        [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(' + (-dir * shift) + 'px)' }],
+        { duration: 180, easing: 'ease-in', fill: 'forwards' }
+      ).finished;
+    }
+
+    index = next;
+    await load(files[index]);
+    updateCount();
+
+    await imgEl.animate(
+      [{ opacity: 0, transform: 'translateX(' + (dir * shift) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
+      { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' }
+    ).finished;
+
+    imgEl.getAnimations().forEach((a) => a.cancel());
+    busy = false;
+  }
+
+  function openBox(tile, names) {
+    opener = tile;
+    files = names;
+    index = 0;
+    busy = false;
+    imgEl.getAnimations().forEach((a) => a.cancel());
+    lb.classList.remove('card-mode');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    go(0, 0);
+    document.getElementById('lbClose').focus();
+  }
+
+  function closeBox() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lock');
+    if (opener) opener.focus();
+  }
+
+  function step(dir) {
+    if (files.length < 2) return;
+    go((index + dir + files.length) % files.length, dir);
+  }
+
+  /* ---------- Lightbox: text and colour popups (small screens) ---------- */
+  function openCard(source) {
+    const copy = source.cloneNode(true);
+    popBox.innerHTML = '';
+    popBox.classList.toggle('is-palette', source.classList.contains('palette'));
+    popBox.append(copy);
+    popBox.scrollTop = 0;
+
+    opener = source;
+    lb.classList.add('card-mode');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lock');
+    document.getElementById('lbClose').focus();
+  }
+
+  document.querySelectorAll('.card, .intro-body').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (smallScreen.matches) openCard(el);
+    });
+  });
+
+  /* ---------- Copy and download ---------- */
+  function toast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  async function copyCurrent() {
+    try {
+      if (stage.classList.contains('broken')) throw new Error('missing');
+      const canvas = document.createElement('canvas');
+      canvas.width = imgEl.naturalWidth;
+      canvas.height = imgEl.naturalHeight;
+      canvas.getContext('2d').drawImage(imgEl, 0, 0);
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('blob'))), 'image/png');
+      });
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      toast('Picture copied');
+    } catch (err) {
+      toast('Copy needs the site to be hosted online. Use Download instead.');
+    }
+  }
+
+  /* ---------- Events ---------- */
+  document.getElementById('lbClose').addEventListener('click', closeBox);
+  document.getElementById('lbBackdrop').addEventListener('click', closeBox);
+  document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+  document.getElementById('lbNext').addEventListener('click', () => step(1));
+  document.getElementById('lbCopy').addEventListener('click', copyCurrent);
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel) closeBox();
+  });
+
+  // Swipe left or right on a picture to switch
+  let touchStartX = null;
+  stage.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const distance = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(distance) > 50) step(distance < 0 ? 1 : -1);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeBox();
+    if (lb.classList.contains('card-mode')) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+})();
+</script>
+</body>
+</html>
